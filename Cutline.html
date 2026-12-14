@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:">
+<title>Cutline · Subtitle conform</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f6f1;color:#1a2e29;font:15px/1.5 "Segoe UI",system-ui,sans-serif}main{margin:auto;width:min(1150px,94%);padding:24px 0 48px}header,nav,.line,.bar,footer{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}header{border-bottom:1px solid #bbcac2;padding-bottom:18px}strong{font-size:23px;letter-spacing:-1px;display:flex;align-items:center;gap:8px}strong svg{width:32px;height:32px}nav{gap:8px}button{cursor:pointer;font:600 14px "Segoe UI",system-ui;background:#fff;border:1px solid #c5d1c9;padding:9px 14px;border-radius:7px;color:inherit}button:hover{border-color:#108358}button:focus-visible,textarea:focus-visible{outline:3px solid #4e92ae}button:disabled{opacity:.5;cursor:default}.primary{background:#155544;color:white;border-color:#155544}.primary:hover{background:#0d4133}small,.mono,.meta,pre{font-family:Consolas,monospace}small,.meta{font-size:12px;letter-spacing:.06em;color:#4b655d}.line{margin:24px 0 18px;align-items:end}h1{font:500 clamp(30px,4vw,48px)/1.1 Georgia,serif;letter-spacing:-1.6px;margin:0}h2{font-size:17px;margin:0}p{margin:6px 0 0;color:#4d6159}.timeline{border-radius:12px;background:#102e29;color:#fff;padding:20px 24px 25px}.timeline .meta{color:#b8d2c9}.timeline .bar{margin-bottom:16px}.ruler{display:flex;justify-content:space-between;margin-bottom:6px;color:#d5e6de;font:12px Consolas,monospace}.lane{position:relative;display:flex;height:48px;gap:0;border-radius:6px;overflow:hidden;background:repeating-linear-gradient(90deg,#23423a 0,#23423a calc(10% - 1px),#3c574f calc(10% - 1px),#3c574f 10%)}.shot{min-width:0;align-content:center;text-align:center;background:#345b50;border-right:2px solid #102e29;white-space:nowrap;overflow:hidden;font:14px Consolas,monospace}.shot:nth-child(even){background:#416c60}#ribbon{margin-top:6px;height:28px}.chip{min-width:2px;position:absolute;top:0;bottom:0;background:#a9dfba;color:#113c2f;overflow:hidden;text-align:center;border-radius:4px;font:600 13px/28px Consolas,monospace}.chip.review{background:repeating-linear-gradient(120deg,#ffb95e,#ffb95e 4px,#ffdc99 4px,#ffdc99 7px)}.sheet{background:white;border:1px solid #d5ddd7;border-radius:12px;margin:16px 0;overflow:hidden}.sheet .bar{padding:15px 19px}.scroll{overflow-x:auto}table{width:100%;border-collapse:collapse;text-align:left;font-size:14px}td,th{border-top:1px solid #e2e9e4;padding:10px 18px}th{background:#f3f6f2;color:#52625c;font-size:12px;font-weight:600}td:not(:nth-child(4)){white-space:nowrap}td:nth-child(4){min-width:200px;white-space:pre-line;overflow-wrap:anywhere}.mono{font-size:13px}td button{padding:3px 10px;border:0;font:600 13px "Segoe UI",system-ui}.keep{background:#dcf3e1;color:#195136}.review{background:#fff1d7;color:#824500}.drop{background:#ebece9;color:#505b56}.warning{background:#fff7e9}dialog{color:inherit;max-width:min(90vw,660px);border:0;padding:24px;border-radius:14px}dialog::backdrop{background:#09292177}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:15px/1.55 "Segoe UI",system-ui}.sig{word-break:break-all;background:#edf3ee;padding:12px;font:13px/1.6 Consolas,monospace}textarea{display:block;width:100%;border:1px solid #acbdb4;border-radius:6px;padding:10px;font:14px/1.4 Consolas,monospace;resize:vertical}label{font-weight:600;display:block;margin:14px 0}#error{color:#99321d;margin:10px 0}footer{font-size:13px;color:#52655e}#total{font-size:14px}#notice{margin-top:14px;font-size:14px;color:#d6eae4}body:has(dialog[open]){overflow:hidden}
+@media(max-width:640px){main{width:94%;padding-top:16px}nav{width:100%}nav button{flex:auto;padding:8px;font-size:13px}td,th{padding:8px 11px}.timeline{padding:14px}.line{margin-top:17px}#total{font-size:13px}dialog{padding:14px}.shot{font-size:12px}}
+</style>
+<main>
+<header><strong><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#155544"/><path d="M5 10H16L12 15H5ZM19 10H27V15H15ZM5 18H11L7 23H5ZM14 18H27V23H10Z" fill="#bceec6"/></svg>Cutline</strong>
+<nav><button id="edit">Edit source</button><button id="save">Save ledger</button><button id="export" class="primary">Export SRT draft ↓</button></nav></header>
+<div class="line"><div><h1>Subtitle conform</h1><p id="title"></p></div><span class="meta">LOCAL ONLY &nbsp; / &nbsp; 1× SPEED</span></div>
+<section class="timeline">
+<div class="bar"><h2>Assembled sequence</h2><span class="meta" id="length"></span></div>
+<div class="ruler" id="ruler"></div><div class="lane" id="shots"></div><div class="lane" id="ribbon"></div><div id="notice"></div>
+</section>
+<section class="sheet"><div class="bar"><h2>Decision ledger</h2><span id="total"></span></div>
+<div class="scroll"><table><thead><tr><th>Cue</th><th>Clip</th><th>Output time</th><th>Draft text</th><th>Rule ↗</th></tr></thead><tbody id="rows"></tbody></table></div></section>
+<footer><span>Choose a rule to inspect its Knolo receipt. The ledger contains no caption text.</span><span id="pin" class="meta"></span></footer>
+<dialog id="inspect"><div class="bar"><h2 id="rule"></h2><button data-close>Close</button></div><pre id="note"></pre><div class="sig" id="proof"></div><p>The receipt covers rule retrieval. Listen to the edited audio before release.</p></dialog>
+<dialog id="editor"><div class="bar"><h2>Source and cuts</h2><button data-close>Cancel</button></div>
+<p>Paste indexed SRT. List source intervals in playback order, one pair of milliseconds per line. The end is exclusive. A repeated interval plays again.</p>
+<label>Subtitle file<textarea id="sub" rows="8" spellcheck="false"></textarea></label>
+<label>Start and end in milliseconds<textarea id="cuts" rows="4" spellcheck="false"></textarea></label>
+<div id="error" role="alert"></div><div class="bar"><button id="sample">Restore example</button><button id="apply" class="primary">Apply edits</button></div></dialog>
+</main>
+<script>
+'use strict';
+// Bound both the Cartesian scan and the expansion from repeated clips.
+const MAX_SOURCE = 2_000_000, MAX_RETAINED = 4_000_000;
+const MAX_CUES = 20_000, MAX_CLIPS = 2_000, MAX_PAIRS = 4_000_000, MAX_ROWS = 50_000;
+
+function check(ok, message) {
+  if (!ok) throw new Error(message);
+}
+
+const validMs = n => Number.isSafeInteger(n) && n >= 0;
+const validRange = item => validMs(item?.start) && validMs(item.end) && item.start < item.end;
+
+function stamp(ms) {
+  check(validMs(ms), 'Expected a nonnegative safe integer in milliseconds');
+  const pad = (n, width = 2) => String(n).padStart(width, '0');
+  const hours = Math.floor(ms / 3_600_000);
+  const minutes = Math.floor(ms / 60_000) % 60;
+  const seconds = Math.floor(ms / 1_000) % 60;
+  return `${pad(hours)}:${pad(minutes)}:${pad(seconds)},${pad(ms % 1_000, 3)}`;
+}
+
+function readStamp(token, cue) {
+  const parts = /^(\d{2,}):([0-5]\d):([0-5]\d),(\d{3})$/.exec(token);
+  check(parts, `Cue ${cue}: expected HH:MM:SS,mmm`);
+  const [, h, m, s, ms] = parts.map(Number);
+  const value = ((h * 60 + m) * 60 + s) * 1_000 + ms;
+  check(validMs(value), `Cue ${cue}: timestamp exceeds safe integer range`);
+  return value;
+}
+
+// Reject a second timestamp inside a caption. A missing separator could
+// otherwise smuggle the next cue's words into an approved caption.
+function checkCaption(text, cue) {
+  check(typeof text === 'string' && !/[\r\0]/.test(text) && !/^[ \t]*$/m.test(text),
+    `Cue ${cue}: expected nonempty caption lines`);
+  check(!/^[ \t]*\d+:.*-->/m.test(text), `Cue ${cue}: missing blank line between cues`);
+}
+
+function parseSrt(text) {
+  check(typeof text === 'string' && text.length <= MAX_SOURCE,
+    `Expected an SRT string of at most ${MAX_SOURCE} characters`);
+  const lines = text.replace(/^\uFEFF/, '').replace(/\r\n/g, '\n').split('\n');
+  const cues = [];
+  for (let i = 0; i < lines.length;) {
+    if (/^[ \t]*$/.test(lines[i])) { i++; continue; }
+    const cue = cues.length + 1;
+    check(cue <= MAX_CUES, `Too many cues (maximum ${MAX_CUES})`);
+    check(/^[ \t]*0*[1-9]\d*[ \t]*$/.test(lines[i++]), `Cue ${cue}: expected a positive SRT index`);
+    const timing = /^[ \t]*(\S+)[ \t]+-->[ \t]+(\S+)[ \t]*$/.exec(lines[i++] ?? '');
+    check(timing, `Cue ${cue}: expected start --> end`);
+    const start = readStamp(timing[1], cue);
+    const end = readStamp(timing[2], cue);
+    check(start < end, `Cue ${cue}: end must be after start`);
+    const first = i;
+    while (i < lines.length && !/^[ \t]*$/.test(lines[i])) i++;
+    const caption = lines.slice(first, i).join('\n');
+    checkCaption(caption, cue);
+    cues.push({ start, end, text: caption });
+  }
+  check(cues.length, 'Expected at least one indexed SRT cue');
+  return cues;
+}
+
+/** Concatenate source clips as half-open, unit-speed intervals. */
+function conform(cues, clips) {
+  check(Array.isArray(clips) && clips.length && clips.length <= MAX_CLIPS,
+    `Expected 1 to ${MAX_CLIPS} clips`);
+  check(Array.isArray(cues) && cues.length <= MAX_CUES, `Expected at most ${MAX_CUES} cues`);
+  check(cues.length * clips.length <= MAX_PAIRS, 'Too many cue/clip combinations');
+  let sourceSize = 0;
+  for (const [i, cue] of cues.entries()) {
+    check(validRange(cue), `Cue ${i + 1}: invalid millisecond range`);
+    sourceSize += cue.text?.length ?? 0;
+    check(sourceSize <= MAX_SOURCE, 'Too much source text');
+    checkCaption(cue.text, i + 1);
+  }
+
+  const touched = new Uint8Array(cues.length);
+  const rows = [];
+  let duration = 0, retained = 0;
+  for (const [j, clip] of clips.entries()) {
+    check(validRange(clip), `Clip ${j + 1}: invalid millisecond range`);
+    const next = duration + (clip.end - clip.start);
+    check(validMs(next), 'Output duration exceeds safe integer range');
+    for (let i = 0; i < cues.length; i++) {
+      const cue = cues[i];
+      const lo = Math.max(clip.start, cue.start);
+      const hi = Math.min(clip.end, cue.end);
+      if (lo >= hi) continue;
+      touched[i] = 1;
+      const keep = lo === cue.start && hi === cue.end;
+      if (keep) retained += cue.text.length;
+      check(retained <= MAX_RETAINED, 'Too much retained text');
+      check(rows.length < MAX_ROWS, 'Too many output rows');
+      rows.push({
+        cue: i + 1, clip: j + 1, status: keep ? 'keep' : 'review',
+        start: duration + (lo - clip.start), end: duration + (hi - clip.start),
+        text: keep ? cue.text : null
+      });
+    }
+    duration = next;
+  }
+  rows.sort((a, b) => a.start - b.start || a.cue - b.cue);
+  for (let i = 0; i < touched.length; i++) {
+    if (touched[i]) continue;
+    check(rows.length < MAX_ROWS, 'Too many output rows');
+    rows.push({ cue: i + 1, clip: null, status: 'drop', start: null, end: null, text: null });
+  }
+  return { duration, rows };
+}
+
+function exportSrt(rows) {
+  check(Array.isArray(rows) && rows.length <= MAX_ROWS, `Expected at most ${MAX_ROWS} rows`);
+  const blocks = [];
+  let retained = 0;
+  for (const row of rows) {
+    if (row?.status === 'review' || row?.status === 'drop') continue;
+    const index = blocks.length + 1;
+    check(row?.status === 'keep' && validRange(row), `Invalid output cue ${index}`);
+    retained += row.text?.length ?? 0;
+    check(retained <= MAX_RETAINED, 'Too much retained text');
+    checkCaption(row.text, index);
+    blocks.push(`${index}\n${stamp(row.start)} --> ${stamp(row.end)}\n${row.text}\n\n`);
+  }
+  return blocks.join('');
+}
+
+
+
+// Distinguish a genuine receipt from one that is relevant to this decision.
+// Run the Knolo verifier before accepting an external bundle.
+function bindRule(key, pin, entry, bundle) {
+  const r = bundle.receipt;
+  const hits = r.queryResult.hits;
+  const actual = r.queryResult.plan.textQuery.terms.map(t => t.text).join(' ');
+  if (bundle.pack.byteSha256 !== pin.sha256 || bundle.pack.stateRoot !== pin.stateRoot ||
+      entry.receiptId !== r.receiptId || r.query !== entry.query || actual !== entry.query ||
+      r.authorization.decision !== 'allow' || hits.length !== 1 || hits[0].objectId !== entry.objectId ||
+      r.returned.length !== 1 || r.returned[0].objectId !== entry.objectId) {
+    throw new Error('Wrong evidence for ' + key);
+  }
+}
+
+function ledger(cues, clips, pin) {
+  const {duration, rows} = conform(cues, clips);
+  return {
+    version:1, duration, pack:pin.sha256,
+    rows:rows.map(({cue,clip,start,end,status}) => ({
+      cue, clip, start, end, status,
+      receipt:pin.rules[status].receiptId,
+      citation:'sha256-'+pin.rules[status].bundleSha256
+    }))
+  };
+}
+
+const fixture = {"cues":"1\n00:00:01,000 --> 00:00:02,500\nThe station is quiet.\n\n2\n00:00:02,900 --> 00:00:03,900\nNo, take the west exit.\n\n3\n00:00:04,000 --> 00:00:05,000\nWe'll miss the train.\n\n4\n00:00:05,500 --> 00:00:07,000\nThere it is!\n\n5\n00:00:08,000 --> 00:00:09,500\nLast train to the coast.\n","clips":[{"start":8000,"end":10000},{"start":1000,"end":3000},{"start":5000,"end":7500},{"start":8000,"end":10000}],"pin":{"sha256":"d9a50836ad714195ec10ff9a801746a86ed4c049c92b36d3a9864b45009b6407","stateRoot":"sha256-2f11eca52054d08b3d2370ec144dea27e6e8a19dbc0883d4309c6f45cdb45a05","rules":{"keep":{"query":"intact caption","objectId":"sha256-6e1431a0eab358b33297722054e34b1be1a4ace62c95e48245bb82cf7076fe8b","receiptId":"qr_f49a07b538e945458533a3d5","noteSha256":"51325be16ce839d727969962f267a316cedf37dab366b2db5872c6017a8c9dfb","bundleSha256":"9df2a9023a9fbe8fc1922ddb35b0cd02033a0c03f33b98473dd9c84c87c7b7b4"},"review":{"query":"clipped speech","objectId":"sha256-573966ac1364f1853fa1c3eb3171d0375050749c74a655eaf405f944dcec650d","receiptId":"qr_723d62078ea047deb8aff9d1","noteSha256":"a6ce457b4adc92c8208315f15d6169263f3e83b018151de9341ef8180ffc32c8","bundleSha256":"bcb7d4e72e20eb75f1852de9c66383fd520236719ab7597e13352675bb17fb75"},"drop":{"query":"absent dialogue","objectId":"sha256-e7c6be0194699a583394f45d73820ea610c728ef3eba05c6e9f44318959b56b1","receiptId":"qr_70677cf63c504bb68d1a31e9","noteSha256":"cec79531797c43d453d7b4a67889205552eb060feabe54128953473d54418f58","bundleSha256":"2a3e36a3f760b8b23ccad814608aa268be3c5087af334edcd6ede75bfb5fe28a"}}},"notes":{"keep":"# Cutline / intact caption\n\nSearch phrase: intact caption\n\nUse this rule for a whole cue contained in one retained clip. Work in integer milliseconds at normal speed. Let source cue [s,e) sit inside source clip [a,b) with a \u003c= s \u003c e \u003c= b. Let P be the sum of the durations of all earlier clips in the output edit list. Copy the cue text verbatim into [P + (s - a), P + (e - a)). An endpoint exactly on the cut still qualifies. Parenthesize the deltas before adding P to avoid overflow in an intermediate sum.\n\nEvaluate each clip occurrence independently. A repeat can legitimately produce a second subtitle. Never collapse rows just because their source cue number or text matches. Sort by output start, then by source cue position, and renumber the exported SRT from one.\n\nCheck: take [8000,10000) followed by [1000,4000). Cue [1200,1800) now runs at [2200,2800). If the second clip plays twice, another copy runs at [5200,5800). Only timing is preserved. A reviewer still checks reading speed and competing lines.\n","review":"# Cutline / clipped speech\n\nSearch phrase: clipped speech\n\nA cue and a clip have positive overlap when max(s,a) \u003c min(e,b). If either edge of the cue lies outside this clip, reserve a review interval. Put the overlap at [P + (max(s,a) - a), P + (min(e,b) - a)), where P is this clip's start in the assembled video. Record the cue and clip numbers. Withhold the entire text from automatic export.\n\nA time fraction cannot tell you which words survived. Do not truncate the string proportionally, copy it to both fragments, or infer missing words. Even two abutting selections require review when they split a cue. An editor may explicitly join the selections before conforming if the original continuity is intentional.\n\nCheck: cue [2900,3900) says \"No, take the west exit.\" A clip ending at 3000 may contain only the beginning. Have the editor listen to the retained audio, write what is heard, and check the timing. A draft with unresolved intervals needs that pass before release.\n","drop":"# Cutline / absent dialogue\n\nSearch phrase: absent dialogue\n\nUse half-open intervals measured in integer milliseconds. Compare the cue [s,e) against every retained source clip [a,b). Touching endpoints give zero overlap. If max(s,a) >= min(e,b) for every clip, put the cue on the omission list once. Do not emit a zero-duration line. Do not copy its text into the report, a query, or the output.\n\nA cue missing from the first clip may reappear in a later selection. Only decide omission after examining the complete edit list. Preserve the original one-based cue position for traceability even when the SRT numbering has gaps.\n\nCheck: cue [4000,5000) touches the end of [1000,4000) and the start of [5000,7000). It belongs to neither. Adding [3800,5500) would keep one complete occurrence and remove the omission.\n"}};
+const get = id => document.getElementById(id);
+const put = (id,text) => {get(id).textContent = text;};
+const add = (parent,tag,text,style='') => {
+  const el=document.createElement(tag); el.className=style; el.textContent=text;
+  parent.appendChild(el); return el;
+};
+const label = {keep:'Keep',review:'Review',drop:'Drop'};
+function inspect(key) {
+  const rule=fixture.pin.rules[key];
+  put('rule',label[key]+' / '+rule.query);
+  put('note',fixture.notes[key].split('\n\n').slice(2).join('\n\n'));
+  put('proof',rule.receiptId+' · '+rule.query+' · sha256-'+rule.bundleSha256);
+  get('inspect').showModal();
+}
+const compact = n => stamp(n).replace(/^00:/,'').replace(',','.');
+let project;
+function render(cues,clips) {
+  const source=parseSrt(cues);
+  const {duration,rows}=conform(source,clips);
+  const evidence=ledger(source,clips,fixture.pin);
+  project={cues,clips,rows,evidence};
+  const count = key=>rows.filter(r=>r.status===key).length;
+  put('title',source.length+' source cues  ·  '+clips.length+' clips  ·  '+compact(duration)+' assembled');
+  put('length', 'OUTPUT  /  '+stamp(duration));
+  put('total',count('keep')+' kept   /   '+count('review')+' for review   /   '+count('drop')+' dropped');
+  get('export').disabled=!count('keep');
+  for(const id of ['ruler','shots','ribbon','rows']) get(id).replaceChildren();
+  for(let t=0;t<=4;t++) add(get('ruler'),'span',compact(Math.round(duration*t/4)));
+  const detail = clips.length<=60 && rows.length<=500;
+  if(detail){
+    clips.forEach(({start,end},i)=>{
+      const el=add(get('shots'),'div','Clip '+(i+1),'shot');
+      el.style.width=((end-start)/duration*100)+'%';
+      el.title=stamp(start)+' → '+stamp(end);
+    });
+    for(const row of rows) if(row.clip!==null) {
+      const w=(row.end-row.start)/duration*100;
+      const el=add(get('ribbon'),'div',w>5?'#'+row.cue:'','chip '+row.status);
+      el.style.left=row.start/duration*100+'%';el.style.width=w+'%';
+      el.title='Cue '+row.cue+' · '+label[row.status];
+    }
+  }
+  for(const id of ['ruler','shots','ribbon']) get(id).style.display=detail?'flex':'none';
+  const held=rows.find(r=>r.status==='review');
+  put('notice', (detail?'':'Timeline hidden for large edits. ')+(held?'Cue '+held.cue+' retains '+(held.end-held.start)+' ms in clip '+held.clip+'. Listen before restoring any words. All partial cues stay out of the draft.':'No partial cues. Check reading speed and overlapping lines before release.')+(rows.length>300?' Showing the first 300 ledger rows. Exports include all rows.':''));
+  for(const r of rows.slice(0,300)){
+    const tr=add(get('rows'),'tr','',r.status==='review'?'warning':'');
+    add(tr,'td','#'+r.cue,'mono');add(tr,'td',r.clip??'—','mono');
+    add(tr,'td',r.start===null?'—':compact(r.start)+' – '+compact(r.end),'mono');
+    add(tr,'td',r.text??(r.status==='review'?'Text withheld · listen to fragment':'Outside retained clips'));
+    add(add(tr,'td',''),'button',label[r.status]+' ↗',r.status).onclick=()=>inspect(r.status);
+  }
+  put('pin','KNOLO V5  /  '+fixture.pin.sha256.slice(0,12));
+}
+function populate({cues,clips}){
+  get('sub').value=cues;get('cuts').value=clips.map(c=>c.start+' '+c.end).join('\n');put('error','');
+}
+function save(name,content){
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([content],{type:'text/plain;charset=utf-8'}));
+  a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);
+}
+get('edit').onclick=()=>{populate(project);get('editor').showModal();};
+get('sample').onclick=()=>populate(fixture);
+get('apply').onclick=()=>{
+  try{
+    const clips=get('cuts').value.trim().split('\n').map((line,i)=>{
+      const fields=line.trim().split(/\s+/);
+      if(fields.length!==2||!fields.every(s=>/^\d+$/.test(s)))throw new Error('Clip '+(i+1)+' needs two integer times.');
+      return {start:Number(fields[0]),end:Number(fields[1])};
+    });
+    render(get('sub').value,clips);get('editor').close();
+  }catch(error){put('error',error.message);}
+};
+document.querySelectorAll('[data-close]').forEach(button=>button.onclick=()=>button.closest('dialog').close());
+get('export').onclick=()=>save('cutline-draft.srt',exportSrt(project.rows));
+get('save').onclick=()=>save('cutline-ledger.json',JSON.stringify(project.evidence,null,2)+'\n');
+render(fixture.cues,fixture.clips);
+</script></html>

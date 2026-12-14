@@ -1,0 +1,19 @@
+1
+00:00:01,000 --> 00:00:02,500
+The station is quiet.
+
+2
+00:00:02,900 --> 00:00:03,900
+No, take the west exit.
+
+3
+00:00:04,000 --> 00:00:05,000
+We'll miss the train.
+
+4
+00:00:05,500 --> 00:00:07,000
+There it is!
+
+5
+00:00:08,000 --> 00:00:09,500
+Last train to the coast.

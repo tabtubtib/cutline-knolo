@@ -1,0 +1,27 @@
+{
+  "sha256": "d9a50836ad714195ec10ff9a801746a86ed4c049c92b36d3a9864b45009b6407",
+  "stateRoot": "sha256-2f11eca52054d08b3d2370ec144dea27e6e8a19dbc0883d4309c6f45cdb45a05",
+  "rules": {
+    "keep": {
+      "query": "intact caption",
+      "objectId": "sha256-6e1431a0eab358b33297722054e34b1be1a4ace62c95e48245bb82cf7076fe8b",
+      "receiptId": "qr_f49a07b538e945458533a3d5",
+      "noteSha256": "51325be16ce839d727969962f267a316cedf37dab366b2db5872c6017a8c9dfb",
+      "bundleSha256": "9df2a9023a9fbe8fc1922ddb35b0cd02033a0c03f33b98473dd9c84c87c7b7b4"
+    },
+    "review": {
+      "query": "clipped speech",
+      "objectId": "sha256-573966ac1364f1853fa1c3eb3171d0375050749c74a655eaf405f944dcec650d",
+      "receiptId": "qr_723d62078ea047deb8aff9d1",
+      "noteSha256": "a6ce457b4adc92c8208315f15d6169263f3e83b018151de9341ef8180ffc32c8",
+      "bundleSha256": "bcb7d4e72e20eb75f1852de9c66383fd520236719ab7597e13352675bb17fb75"
+    },
+    "drop": {
+      "query": "absent dialogue",
+      "objectId": "sha256-e7c6be0194699a583394f45d73820ea610c728ef3eba05c6e9f44318959b56b1",
+      "receiptId": "qr_70677cf63c504bb68d1a31e9",
+      "noteSha256": "cec79531797c43d453d7b4a67889205552eb060feabe54128953473d54418f58",
+      "bundleSha256": "2a3e36a3f760b8b23ccad814608aa268be3c5087af334edcd6ede75bfb5fe28a"
+    }
+  }
+}

@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:">
+<title>Cutline · Subtitle conform</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f6f1;color:#1a2e29;font:15px/1.5 "Segoe UI",system-ui,sans-serif}main{margin:auto;width:min(1150px,94%);padding:24px 0 48px}header,nav,.line,.bar,footer{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}header{border-bottom:1px solid #bbcac2;padding-bottom:18px}strong{font-size:23px;letter-spacing:-1px;display:flex;align-items:center;gap:8px}strong svg{width:32px;height:32px}nav{gap:8px}button{cursor:pointer;font:600 14px "Segoe UI",system-ui;background:#fff;border:1px solid #c5d1c9;padding:9px 14px;border-radius:7px;color:inherit}button:hover{border-color:#108358}button:focus-visible,textarea:focus-visible{outline:3px solid #4e92ae}button:disabled{opacity:.5;cursor:default}.primary{background:#155544;color:white;border-color:#155544}.primary:hover{background:#0d4133}small,.mono,.meta,pre{font-family:Consolas,monospace}small,.meta{font-size:12px;letter-spacing:.06em;color:#4b655d}.line{margin:24px 0 18px;align-items:end}h1{font:500 clamp(30px,4vw,48px)/1.1 Georgia,serif;letter-spacing:-1.6px;margin:0}h2{font-size:17px;margin:0}p{margin:6px 0 0;color:#4d6159}.timeline{border-radius:12px;background:#102e29;color:#fff;padding:20px 24px 25px}.timeline .meta{color:#b8d2c9}.timeline .bar{margin-bottom:16px}.ruler{display:flex;justify-content:space-between;margin-bottom:6px;color:#d5e6de;font:12px Consolas,monospace}.lane{position:relative;display:flex;height:48px;gap:0;border-radius:6px;overflow:hidden;background:repeating-linear-gradient(90deg,#23423a 0,#23423a calc(10% - 1px),#3c574f calc(10% - 1px),#3c574f 10%)}.shot{min-width:0;align-content:center;text-align:center;background:#345b50;border-right:2px solid #102e29;white-space:nowrap;overflow:hidden;font:14px Consolas,monospace}.shot:nth-child(even){background:#416c60}#ribbon{margin-top:6px;height:28px}.chip{min-width:2px;position:absolute;top:0;bottom:0;background:#a9dfba;color:#113c2f;overflow:hidden;text-align:center;border-radius:4px;font:600 13px/28px Consolas,monospace}.chip.review{background:repeating-linear-gradient(120deg,#ffb95e,#ffb95e 4px,#ffdc99 4px,#ffdc99 7px)}.sheet{background:white;border:1px solid #d5ddd7;border-radius:12px;margin:16px 0;overflow:hidden}.sheet .bar{padding:15px 19px}.scroll{overflow-x:auto}table{width:100%;border-collapse:collapse;text-align:left;font-size:14px}td,th{border-top:1px solid #e2e9e4;padding:10px 18px}th{background:#f3f6f2;color:#52625c;font-size:12px;font-weight:600}td:not(:nth-child(4)){white-space:nowrap}td:nth-child(4){min-width:200px;white-space:pre-line;overflow-wrap:anywhere}.mono{font-size:13px}td button{padding:3px 10px;border:0;font:600 13px "Segoe UI",system-ui}.keep{background:#dcf3e1;color:#195136}.review{background:#fff1d7;color:#824500}.drop{background:#ebece9;color:#505b56}.warning{background:#fff7e9}dialog{color:inherit;max-width:min(90vw,660px);border:0;padding:24px;border-radius:14px}dialog::backdrop{background:#09292177}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:15px/1.55 "Segoe UI",system-ui}.sig{word-break:break-all;background:#edf3ee;padding:12px;font:13px/1.6 Consolas,monospace}textarea{display:block;width:100%;border:1px solid #acbdb4;border-radius:6px;padding:10px;font:14px/1.4 Consolas,monospace;resize:vertical}label{font-weight:600;display:block;margin:14px 0}#error{color:#99321d;margin:10px 0}footer{font-size:13px;color:#52655e}#total{font-size:14px}#notice{margin-top:14px;font-size:14px;color:#d6eae4}body:has(dialog[open]){overflow:hidden}
+@media(max-width:640px){main{width:94%;padding-top:16px}nav{width:100%}nav button{flex:auto;padding:8px;font-size:13px}td,th{padding:8px 11px}.timeline{padding:14px}.line{margin-top:17px}#total{font-size:13px}dialog{padding:14px}.shot{font-size:12px}}
+</style>
+<main>
+<header><strong><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#155544"/><path d="M5 10H16L12 15H5ZM19 10H27V15H15ZM5 18H11L7 23H5ZM14 18H27V23H10Z" fill="#bceec6"/></svg>Cutline</strong>
+<nav><button id="edit">Edit source</button><button id="save">Save ledger</button><button id="export" class="primary">Export SRT draft ↓</button></nav></header>
+<div class="line"><div><h1>Subtitle conform</h1><p id="title"></p></div><span class="meta">LOCAL ONLY &nbsp; / &nbsp; 1× SPEED</span></div>
+<section class="timeline">
+<div class="bar"><h2>Assembled sequence</h2><span class="meta" id="length"></span></div>
+<div class="ruler" id="ruler"></div><div class="lane" id="shots"></div><div class="lane" id="ribbon"></div><div id="notice"></div>
+</section>
+<section class="sheet"><div class="bar"><h2>Decision ledger</h2><span id="total"></span></div>
+<div class="scroll"><table><thead><tr><th>Cue</th><th>Clip</th><th>Output time</th><th>Draft text</th><th>Rule ↗</th></tr></thead><tbody id="rows"></tbody></table></div></section>
+<footer><span>Choose a rule to inspect its Knolo receipt. The ledger contains no caption text.</span><span id="pin" class="meta"></span></footer>
+<dialog id="inspect"><div class="bar"><h2 id="rule"></h2><button data-close>Close</button></div><pre id="note"></pre><div class="sig" id="proof"></div><p>The receipt covers rule retrieval. Listen to the edited audio before release.</p></dialog>
+<dialog id="editor"><div class="bar"><h2>Source and cuts</h2><button data-close>Cancel</button></div>
+<p>Paste indexed SRT. List source intervals in playback order, one pair of milliseconds per line. The end is exclusive. A repeated interval plays again.</p>
+<label>Subtitle file<textarea id="sub" rows="8" spellcheck="false"></textarea></label>
+<label>Start and end in milliseconds<textarea id="cuts" rows="4" spellcheck="false"></textarea></label>
+<div id="error" role="alert"></div><div class="bar"><button id="sample">Restore example</button><button id="apply" class="primary">Apply edits</button></div></dialog>
+</main>
+<script>
+'use strict';
+/* ENGINE */
+const fixture = /* FIXTURE */;
+const get = id => document.getElementById(id);
+const put = (id,text) => {get(id).textContent = text;};
+const add = (parent,tag,text,style='') => {
+  const el=document.createElement(tag); el.className=style; el.textContent=text;
+  parent.appendChild(el); return el;
+};
+const label = {keep:'Keep',review:'Review',drop:'Drop'};
+function inspect(key) {
+  const rule=fixture.pin.rules[key];
+  put('rule',label[key]+' / '+rule.query);
+  put('note',fixture.notes[key].split('\n\n').slice(2).join('\n\n'));
+  put('proof',rule.receiptId+' · '+rule.query+' · sha256-'+rule.bundleSha256);
+  get('inspect').showModal();
+}
+const compact = n => stamp(n).replace(/^00:/,'').replace(',','.');
+let project;
+function render(cues,clips) {
+  const source=parseSrt(cues);
+  const {duration,rows}=conform(source,clips);
+  const evidence=ledger(source,clips,fixture.pin);
+  project={cues,clips,rows,evidence};
+  const count = key=>rows.filter(r=>r.status===key).length;
+  put('title',source.length+' source cues  ·  '+clips.length+' clips  ·  '+compact(duration)+' assembled');
+  put('length', 'OUTPUT  /  '+stamp(duration));
+  put('total',count('keep')+' kept   /   '+count('review')+' for review   /   '+count('drop')+' dropped');
+  get('export').disabled=!count('keep');
+  for(const id of ['ruler','shots','ribbon','rows']) get(id).replaceChildren();
+  for(let t=0;t<=4;t++) add(get('ruler'),'span',compact(Math.round(duration*t/4)));
+  const detail = clips.length<=60 && rows.length<=500;
+  if(detail){
+    clips.forEach(({start,end},i)=>{
+      const el=add(get('shots'),'div','Clip '+(i+1),'shot');
+      el.style.width=((end-start)/duration*100)+'%';
+      el.title=stamp(start)+' → '+stamp(end);
+    });
+    for(const row of rows) if(row.clip!==null) {
+      const w=(row.end-row.start)/duration*100;
+      const el=add(get('ribbon'),'div',w>5?'#'+row.cue:'','chip '+row.status);
+      el.style.left=row.start/duration*100+'%';el.style.width=w+'%';
+      el.title='Cue '+row.cue+' · '+label[row.status];
+    }
+  }
+  for(const id of ['ruler','shots','ribbon']) get(id).style.display=detail?'flex':'none';
+  const held=rows.find(r=>r.status==='review');
+  put('notice', (detail?'':'Timeline hidden for large edits. ')+(held?'Cue '+held.cue+' retains '+(held.end-held.start)+' ms in clip '+held.clip+'. Listen before restoring any words. All partial cues stay out of the draft.':'No partial cues. Check reading speed and overlapping lines before release.')+(rows.length>300?' Showing the first 300 ledger rows. Exports include all rows.':''));
+  for(const r of rows.slice(0,300)){
+    const tr=add(get('rows'),'tr','',r.status==='review'?'warning':'');
+    add(tr,'td','#'+r.cue,'mono');add(tr,'td',r.clip??'—','mono');
+    add(tr,'td',r.start===null?'—':compact(r.start)+' – '+compact(r.end),'mono');
+    add(tr,'td',r.text??(r.status==='review'?'Text withheld · listen to fragment':'Outside retained clips'));
+    add(add(tr,'td',''),'button',label[r.status]+' ↗',r.status).onclick=()=>inspect(r.status);
+  }
+  put('pin','KNOLO V5  /  '+fixture.pin.sha256.slice(0,12));
+}
+function populate({cues,clips}){
+  get('sub').value=cues;get('cuts').value=clips.map(c=>c.start+' '+c.end).join('\n');put('error','');
+}
+function save(name,content){
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([content],{type:'text/plain;charset=utf-8'}));
+  a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);
+}
+get('edit').onclick=()=>{populate(project);get('editor').showModal();};
+get('sample').onclick=()=>populate(fixture);
+get('apply').onclick=()=>{
+  try{
+    const clips=get('cuts').value.trim().split('\n').map((line,i)=>{
+      const fields=line.trim().split(/\s+/);
+      if(fields.length!==2||!fields.every(s=>/^\d+$/.test(s)))throw new Error('Clip '+(i+1)+' needs two integer times.');
+      return {start:Number(fields[0]),end:Number(fields[1])};
+    });
+    render(get('sub').value,clips);get('editor').close();
+  }catch(error){put('error',error.message);}
+};
+document.querySelectorAll('[data-close]').forEach(button=>button.onclick=()=>button.closest('dialog').close());
+get('export').onclick=()=>save('cutline-draft.srt',exportSrt(project.rows));
+get('save').onclick=()=>save('cutline-ledger.json',JSON.stringify(project.evidence,null,2)+'\n');
+render(fixture.cues,fixture.clips);
+</script></html>

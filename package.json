@@ -1,0 +1,21 @@
+{
+  "name": "cutline-knolo",
+  "version": "1.0.0",
+  "description": "An offline subtitle conform desk with portable evidence for agent editing decisions.",
+  "private": true,
+  "type": "module",
+  "license": "Apache-2.0",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "test": "node --test",
+    "verify": "node scripts/evidence.mjs verify",
+    "replay": "node scripts/evidence.mjs replay",
+    "demo": "node scripts/demo.mjs"
+  },
+  "devDependencies": {
+    "@knolo/box": "0.1.2",
+    "@knolo/cli": "6.2.11",
+    "@knolo/core": "6.2.4",
+    "@knolo/mcp": "0.2.4"
+  }
+}
